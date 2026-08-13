@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Turn your real-life availability into a balanced seven-day training outline.">
+    <title>WeekFit — Adaptive Training Week Planner</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>aitrainingplan<span class="brand-dot">.app</span></span>
+      </a>
+      <span class="prototype-badge">Feature prototype</span>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> Adaptive week planner</p>
+        <h1 id="page-title">A training week that<br><em>fits your life.</em></h1>
+        <p class="intro-copy">Tell us what your week can hold. We’ll shape a realistic seven-day outline around your time, focus, and preferred long-session day.</p>
+        <div class="principles" aria-label="Planning principles">
+          <span class="principle-card"><i aria-hidden="true">✓</i><span><strong>Respects your time</strong><small>Every minute accounted for</small></span></span>
+          <span class="principle-card"><i aria-hidden="true">↗</i><span><strong>Balances training stress</strong><small>Hard days stay separated</small></span></span>
+          <span class="principle-card"><i aria-hidden="true">↻</i><span><strong>Easy to adjust</strong><small>Regenerate in one tap</small></span></span>
+        </div>
+      </section>
+
+      <section class="planner-shell" aria-label="Training week planner">
+        <form class="setup-panel" id="planner-form" novalidate>
+          <div class="panel-heading">
+            <span class="step">01</span>
+            <div>
+              <h2>Shape your week</h2>
+              <p>About 30 seconds. No account needed.</p>
+            </div>
+          </div>
+
+          <div class="field-row split">
+            <div class="field-group">
+              <label for="weekly-hours">Weekly time</label>
+              <div class="number-control">
+                <button type="button" class="number-button" data-change="-0.5" aria-label="Decrease weekly time">−</button>
+                <div class="time-value"><input id="weekly-hours" name="weeklyHours" type="number" min="2" max="20" step="0.5" value="5" inputmode="decimal"><span>hours / week</span></div>
+                <button type="button" class="number-button" data-change="0.5" aria-label="Increase weekly time">+</button>
+              </div>
+              <p class="field-help">Between 2 and 20 hours</p>
+            </div>
+            <div class="field-group">
+              <label for="training-days">Training days</label>
+              <select id="training-days" name="trainingDays">
+                <option value="2">2 days</option>
+                <option value="3">3 days</option>
+                <option value="4" selected>4 days</option>
+                <option value="5">5 days</option>
+                <option value="6">6 days</option>
+                <option value="7">7 days</option>
+              </select>
+              <p class="field-help">Rest days are placed automatically</p>
+            </div>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>Primary focus</legend>
+            <div class="choice-grid focus-grid">
+              <label class="choice"><input type="radio" name="focus" value="running" checked><span class="choice-icon" aria-hidden="true">R</span><span>Running</span></label>
+              <label class="choice"><input type="radio" name="focus" value="cycling"><span class="choice-icon" aria-hidden="true">C</span><span>Cycling</span></label>
+              <label class="choice"><input type="radio" name="focus" value="hybrid"><span class="choice-icon" aria-hidden="true">H</span><span>Hybrid</span></label>
+              <label class="choice"><input type="radio" name="focus" value="strength"><span class="choice-icon" aria-hidden="true">S</span><span>Strength</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-row thirds">
+            <div class="field-group">
+              <label for="experience">Experience</label>
+              <select id="experience" name="experience">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="phase">Current phase</label>
+              <select id="phase" name="phase">
+                <option value="base" selected>Base</option>
+                <option value="build">Build</option>
+                <option value="maintain">Maintain</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="long-day">Long session</label>
+              <select id="long-day" name="longDay">
+                <option value="0">Monday</option>
+                <option value="1">Tuesday</option>
+                <option value="2">Wednesday</option>
+                <option value="3">Thursday</option>
+                <option value="4">Friday</option>
+                <option value="5">Saturday</option>
+                <option value="6" selected>Sunday</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="form-error" class="form-error" role="alert" hidden></div>
+          <button class="primary-button" type="submit">
+            <span>Generate my week</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <section class="results-panel" id="results" aria-labelledby="results-title">
+          <div class="results-topline">
+            <div>
+              <p class="eyebrow"><span></span> Your outline</p>
+              <h2 id="results-title">A balanced week, built around you</h2>
+              <p class="result-lede" id="plan-headline" aria-live="polite">Four focused sessions. Three days to absorb the work.</p>
+            </div>
+            <button class="text-button" id="edit-button" type="button">Edit inputs</button>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-stat"><strong id="total-time">5h 00m</strong><span>planned time</span></div>
+            <div class="summary-stat"><strong id="session-count">4</strong><span>training days</span></div>
+            <div class="summary-stat"><strong id="rest-count">3</strong><span>recovery days</span></div>
+            <div class="summary-stat accent-stat"><strong id="phase-label">Base</strong><span>training phase</span></div>
+          </div>
+
+          <div class="allocation-card">
+            <div class="allocation-heading">
+              <h3>Intensity distribution</h3>
+              <span id="allocation-caption">A sustainable load</span>
+            </div>
+            <div class="allocation-bar" id="allocation-bar" aria-label="Intensity distribution"></div>
+            <div class="allocation-legend" id="allocation-legend"></div>
+          </div>
+
+          <div class="schedule-heading">
+            <div><span class="step">02</span><h3>Your seven-day outline</h3></div>
+            <p>Purpose first. Details can flex.</p>
+          </div>
+          <div class="schedule" id="schedule"></div>
+
+          <aside class="rationale" aria-labelledby="rationale-title">
+            <span class="rationale-icon" aria-hidden="true">↗</span>
+            <div><h3 id="rationale-title">Why this structure?</h3><p id="rationale-copy"></p></div>
+          </aside>
+
+          <div class="result-actions">
+            <button class="secondary-button" id="copy-button" type="button"><span id="copy-icon" aria-hidden="true">▣</span><span id="copy-label">Copy plan</span></button>
+            <button class="quiet-button" id="reset-button" type="button">Reset planner</button>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+      </section>
+
+      <p class="disclaimer"><strong>Plan with perspective.</strong> This is a planning prototype, not medical advice. Adjust for how you feel and consult a qualified professional when needed.</p>
+    </main>
+
+    <footer><span>aitrainingplan.app</span><span>Train consistently. Adapt intelligently.</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

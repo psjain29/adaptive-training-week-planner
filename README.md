@@ -1,5 +1,7 @@
 # Adaptive Training Week Planner
 
+**Live demo:** [lucent-vacherin-eadecf.netlify.app](https://lucent-vacherin-eadecf.netlify.app/)
+
 ## Problem selected
 
 Generic training plans often ignore the shape of a person's real week. This prototype turns six practical constraints—available time, training frequency, primary focus, experience, phase, and preferred long-session day—into a realistic seven-day outline.
